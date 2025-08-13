@@ -22,7 +22,9 @@ exports.contactService = async (req) => {
     const mail_option = {
       from: req.body.email,
       to: "info@thetotalconstructionlondon.com",
-      text: `${req.body.description}\n${req.body.name} ${req.body.lastName}\n${'phone:', req.body.phone}`,
+      text: `${req.body.description}\n${req.body.name} ${req.body.lastName}\n${
+        ("phone:", req.body.phone)
+      }`,
     };
 
     transporter.sendMail(mail_option, (error, info) => {

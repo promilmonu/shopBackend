@@ -3,7 +3,7 @@ const {
   getHeaderService,
   headerUpdateService,
   getByIdHeaderService,
-  headerDeleteService
+  headerDeleteService,
 } = require("../services/headerService");
 const responseApi = require("../helper/responseApi.ts");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
@@ -22,13 +22,13 @@ exports.createHeaderController = async (req, res) => {
 exports.addHeaderImageController = async (req, res) => {
   try {
     const addHeaderImage = { files: req.file };
-    const file=await uploadResult(addHeaderImage.files.path, "headerImage");
+    const file = await uploadResult(addHeaderImage.files.path, "headerImage");
 
-    const headerData={
-      headerImage:file.secure_url,
-      cloudinaryHeaderImageId:file.public_id
-    }
-    res.status(201).json({ data:headerData, status: "Success" });
+    const headerData = {
+      headerImage: file.secure_url,
+      cloudinaryHeaderImageId: file.public_id,
+    };
+    res.status(201).json({ data: headerData, status: "Success" });
   } catch (error) {
     res.status(500).json({ error: error, status: error.message });
   }
@@ -73,8 +73,7 @@ exports.updateHeaderController = async (req, res) => {
       updateHeader
     );
   } catch (error) {
-
-  return responseApi.errorResponse(res, error.message);
+    return responseApi.errorResponse(res, error.message);
   }
 };
 
@@ -91,4 +90,3 @@ exports.deleteHeaderController = async (req, res) => {
     responseApi.errorResponse(res, error.message);
   }
 };
-

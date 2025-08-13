@@ -7,7 +7,7 @@ exports.headerService = async (req) => {
       description: req.body.description,
       headerImage: req.body.headerImage,
       buttonText: req.body.buttonText,
-      cloudinaryHeaderImageId:req.body.cloudinaryHeaderImageId
+      cloudinaryHeaderImageId: req.body.cloudinaryHeaderImageId,
     };
     const header = await headerModel.create(headerData);
     return header;
@@ -20,11 +20,10 @@ exports.getByIdHeaderService = async (id) => {
   return await headerModel.findById(id);
 };
 
-
 exports.getHeaderService = async () => {
   try {
     const getHeader = await headerModel.find();
-   
+
     return getHeader;
   } catch (error) {
     throw new Error(error.message);
@@ -41,7 +40,8 @@ exports.headerUpdateService = async (req) => {
     headerUpdate.description = req.body.description || headerUpdate.description;
     headerUpdate.headerImage = req.body.headerImage || headerUpdate.headerImage;
     headerUpdate.buttonText = req.body.buttonText || headerUpdate.buttonText;
-    headerUpdate.cloudinaryHeaderImageId= req.body.cloudinaryHeaderImageId || headerUpdate.cloudinaryHeaderImageId
+    headerUpdate.cloudinaryHeaderImageId =
+      req.body.cloudinaryHeaderImageId || headerUpdate.cloudinaryHeaderImageId;
 
     await headerModel.create(headerUpdate);
 
@@ -51,15 +51,12 @@ exports.headerUpdateService = async (req) => {
   }
 };
 
-
 exports.headerDeleteService = async (res) => {
   try {
     const deleteHeader = await headerModel.findByIdAndDelete(res.params.id);
-if(deleteHeader.cloudinaryHeaderImageId){
-  await cloudinary.uploader.destroy(deleteHeader.cloudinaryHeaderImageId);
-
-}
-
+    if (deleteHeader.cloudinaryHeaderImageId) {
+      await cloudinary.uploader.destroy(deleteHeader.cloudinaryHeaderImageId);
+    }
 
     if (!deleteHeader) {
       throw new Error("Header Data not found");

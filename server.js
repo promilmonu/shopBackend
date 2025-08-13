@@ -9,6 +9,8 @@ const cors = require("cors");
 const aboutRoute = require("./routes/aboutRoute");
 const contactRoute = require("./routes/contactRoute");
 const productsRoute = require("./routes/productsRoute");
+const categoryRoute = require("./routes/categoryRoute");
+const subCategoryRoute = require("./routes/subCategoryRoute");
 app = express();
 app.use(cors());
 app.use("/uploads", express.static(path.join(__dirname, "/uploads")));
@@ -22,6 +24,8 @@ app.use("/api/header", headerRoute);
 app.use("/api/about", aboutRoute);
 app.use("/api/contact", contactRoute);
 app.use("/api/product", productsRoute)
+app.use("/api/category", categoryRoute)
+app.use("/api/subcategory", subCategoryRoute)
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

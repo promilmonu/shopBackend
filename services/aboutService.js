@@ -2,10 +2,9 @@ const aboutModel = require("../models/aboutModel.js");
 
 exports.aboutCreateService = async (req) => {
   try {
-   
     const aboutData = {
       aboutDescription: req.body.aboutDescription,
-      expertises:req.body.expertises
+      expertises: req.body.expertises,
     };
     const saveAbout = await aboutModel.create(aboutData);
     return saveAbout;
@@ -17,7 +16,7 @@ exports.aboutCreateService = async (req) => {
 exports.getAboutService = async () => {
   try {
     const getAbout = await aboutModel.find();
-   
+
     return getAbout;
   } catch (error) {
     throw new Error(error.message);
@@ -40,7 +39,7 @@ exports.aboutUpdateService = async (req) => {
     );
 
     if (!updatedData) {
-      throw new Error('Data not found');
+      throw new Error("Data not found");
     }
 
     return updatedData;
@@ -53,7 +52,7 @@ exports.aboutDeleteService = async (res) => {
   try {
     const deleteAbout = await aboutModel.findByIdAndDelete(res.params.id);
     if (!deleteAbout) {
-      throw new Error('about Data not found');
+      throw new Error("about Data not found");
     }
     return deleteAbout;
   } catch (error) {

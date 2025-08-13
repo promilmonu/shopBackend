@@ -25,15 +25,13 @@ exports.createAbout = async (req, res) => {
 exports.createAboutImage = async (req, res) => {
   try {
     const addAboutImage = { files: req.file };
-    const files= await uploadResult(addAboutImage.files.path, "about");
-   
+    const files = await uploadResult(addAboutImage.files.path, "about");
+
     res.status(201).json({ data: files.secure_url, status: "Success" });
   } catch (error) {
     res.status(500).json({ error: error, status: error.message });
   }
 };
-
-
 
 exports.getAbout = async (req, res) => {
   try {
@@ -47,8 +45,6 @@ exports.getAbout = async (req, res) => {
     return responseApi.errorResponse(res, error.message);
   }
 };
-
-
 
 exports.getByIdAbout = async (req, res) => {
   try {
