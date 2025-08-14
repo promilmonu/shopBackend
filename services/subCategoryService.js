@@ -9,3 +9,63 @@ exports.createSubCategoryService = async (req) => {
     throw new Error(error.message);
   }
 };
+
+
+
+exports.getSubCategoryService = async () => {
+  try {
+    const getsubCategory = await subCategoryModal.find();
+
+    return getsubCategory;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+
+exports.getByIdSubCategoryService = async (id) => {
+  try {
+    return await subCategoryModal.findById(id);
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+
+exports.SubCategoryUpdateService = async (req) => {
+  try {
+    
+    const { id } = req.params;
+    const { value, text } = req.body;
+
+    const updatedData = await subCategoryModal.findByIdAndUpdate(
+      id,
+       {
+        text: text,
+        value: value?.trim(),
+      },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedData) {
+      throw new Error("Data not found");
+    }
+
+    return updatedData;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+exports.deleteSubCategoryService = async (res) => {
+  try {
+    const deleteSubCategory = await subCategoryModal.findByIdAndDelete(res.params.id);
+    if (!deleteSubCategory) {
+      throw new Error("about Data not found");
+    }
+    return deleteSubCategory;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+

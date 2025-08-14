@@ -6,9 +6,11 @@ let response = getDefaultApiResponse();
 exports.addCategory = async (req, res) => {
   try {
     const createCategory = await createCategoryService(req);
+    const result= createCategory?createCategory:null
+
     response.status = 200;
     response.success = true;
-    response.data = createCategory;
+    response.data = result;
     response.message = "Category successfully added";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
@@ -33,9 +35,10 @@ exports.createCategoryImage = async (req, res) => {
   try {
     const addCategoryImage = { files: req.file };
     const files = await uploadResult(addCategoryImage.files.path, "category");
+    const result= files?files:null
     response.status = 200;
     response.success = true;
-    response.data = files;
+    response.data = result;
     response.message = "Category Images successfully added";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
@@ -59,10 +62,11 @@ exports.createCategoryImage = async (req, res) => {
 exports.getCategory = async (req, res) => {
   try {
     const getCategory = await getCategoryService();
+    const result = getCategory ? getCategory : [];
 
     response.status = 200;
     response.success = true;
-    response.data = getCategory;
+    response.data = result;
     response.message = "Category Images successfully added";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
@@ -88,9 +92,10 @@ exports.getCategory = async (req, res) => {
 exports.deleteCategory = async (req, res) => {
   try {
     const deleteCategory = await deleteCategoryService(req);
+    const result = deleteCategory ? deleteCategory : null;
     response.status = 200;
     response.success = true;
-    response.data = deleteCategory;
+    response.data = result;
     response.message = "Category successfully deleted";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
@@ -117,9 +122,11 @@ exports.getByIdCategory = async (req, res) => {
     if(!singleCategory){
       throw new Error('Data not found')
     }
+
+    const result = singleCategory ? singleCategory : null;
     response.status = 200;
     response.success = true;
-    response.data = singleCategory;
+    response.data = result;
     response.message = "Get by id Category successfull";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
@@ -143,10 +150,10 @@ exports.getByIdCategory = async (req, res) => {
 exports.updateCategory = async (req, res) => {
   try {
     const updateCategory = await categoryUpdateService(req);
-    
+    const result = updateCategory ? updateCategory :null;
     response.status = 200;
     response.success = true;
-    response.data = updateCategory;
+    response.data = result;
     response.message = "Update Category successfull";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);

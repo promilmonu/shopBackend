@@ -2,7 +2,12 @@ const categoryModal = require("../models/categoryModel.js");
 
 exports.createCategoryService = async (req) => {
   try {
-    const categoryData = req.body;
+    const categoryData = {
+      value: req.body.value?.trim(),
+      text: req.body.text,
+      image: req.body.image,
+    };
+
     const saveCategory = await categoryModal.create(categoryData);
     return saveCategory;
   } catch (error) {
@@ -20,7 +25,6 @@ exports.getCategoryService = async () => {
   }
 };
 
-
 exports.getByIdCategoryService = async (id) => {
   try {
     return await categoryModal.findById(id);
@@ -29,7 +33,6 @@ exports.getByIdCategoryService = async (id) => {
   }
 };
 
-
 exports.categoryUpdateService = async (req) => {
   try {
     const { id } = req.params;
@@ -37,13 +40,14 @@ exports.categoryUpdateService = async (req) => {
 
     const updatedData = await categoryModal.findByIdAndUpdate(
       id,
-      { text, value },
+      {
+        text: text,
+        value: value?.trim(),
+      },
       { new: true, runValidators: true }
     );
 
-    if (!updatedData) {
-      throw new Error("Data not found");
-    }
+    if (!updatedData) throw new Error("Data not found");
 
     return updatedData;
   } catch (error) {
@@ -51,7 +55,7 @@ exports.categoryUpdateService = async (req) => {
   }
 };
 
-exports.categoryDeleteService = async (res) => {
+exports.deleteCategoryService = async (res) => {
   try {
     const deleteCategory = await categoryModal.findByIdAndDelete(res.params.id);
     if (!deleteCategory) {

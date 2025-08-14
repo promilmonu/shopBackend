@@ -7,7 +7,7 @@ categoryRoute.post("/add-category", category.addCategory);
 
 categoryRoute.post(
   "/add-category-image",
-  upload.single("categoryImage"),
+  upload.single("category-image"),
   category.createCategoryImage
 );
 
