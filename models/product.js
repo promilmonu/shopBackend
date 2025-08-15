@@ -16,7 +16,7 @@ const productSchema = new mongoose.Schema({
   },
   subcategory: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: 'Subcategory',
+    ref: 'SubCategory',
     required: true
   },
    brand: {
@@ -25,18 +25,27 @@ const productSchema = new mongoose.Schema({
     required: true
   },
   price: {
-    base: {
+    sale: {
       type: Number,
-      required: true
+      required: true,
+      min:0
+    },
+    buy: {
+      type: Number,
+      required: true,
+      min:0
     },
     currency: {
       type: String,
+      require:true,
       default: "USD"
     },
     discount: {
       percentage: {
         type: Number,
-        default: 0
+        default: 0,
+        min:0,
+        max:100,
       },
       active: {
         type: Boolean,
@@ -47,25 +56,28 @@ const productSchema = new mongoose.Schema({
   stock: {
     total: {
       type: Number,
-      required: true
+      required: true,
+      default:0,
+      min:0
     },
     available: {
       type: Number,
-      required: true
+      required: true,
+      default:false
     },
     warehouse: {
       type: String,
-      required: true
+      trim:true
     }
   },
-specifications: {
-  color: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Color',
-    required: true
-  }],
-  
-},
+   specifications: {
+      color: [
+        {
+          type: String,
+          trim: true,
+        },
+      ],
+    },
  images: {
     type: [String],
     validate: [arrayLimit, '{PATH} exceeds the limit of 4'],
@@ -103,3 +115,4 @@ specifications: {
 });
 
 module.exports = mongoose.model('Product', productSchema);
+

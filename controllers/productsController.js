@@ -1,4 +1,10 @@
-const { addProductService } = require("../services/productService");
+const {
+  addProductService,
+  getProductService,
+  deleteProductService,
+  getByIdProductService,
+  productUpdateService,
+} = require("../services/productService");
 const responseApi = require("../helper/responseApi.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
@@ -7,10 +13,11 @@ exports.addProduct = async (req, res) => {
   let response = getDefaultApiResponse();
   try {
     const createProduct = await addProductService(req);
+const result= createProduct?createProduct:null
 
     response.status = 200;
     response.success = true;
-    response.data = createProduct;
+    response.data = result;
     response.message = "Product successfully added";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
@@ -35,13 +42,11 @@ exports.addProduct = async (req, res) => {
 exports.addProductImageController = async (req, res) => {
   let response = getDefaultApiResponse();
   try {
-    console.log(req);
     const addProductImage = { files: req.files };
     if (!addProductImage.files || addProductImage.files.length === 0) {
       throw new Error("No files uploaded");
     }
 
-    // If req.files is an array, upload each file and collect results
     const uploadedFiles = [];
     for (const file of addProductImage.files) {
       const result = await uploadResult(file.path, "ProductImage");
@@ -50,14 +55,6 @@ exports.addProductImageController = async (req, res) => {
         cloudinaryProductImageId: result.public_id,
       });
     }
-
-    // // Use the first file for backward compatibility (if needed)
-    // const file = uploadedFiles[0];
-
-    // const productData={
-    //   productImage:file.secure_url,
-    //   cloudinaryProductImageId:file.public_id
-    // }
 
     response.status = 200;
     response.success = true;
@@ -72,6 +69,122 @@ exports.addProductImageController = async (req, res) => {
     response.data = null;
     response.error = error.message;
     response.message = "Adding product image failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: {
+        stackTrace: error.stack,
+      },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+exports.getProduct = async (req, res) => {
+   let response = getDefaultApiResponse();
+  try {
+    const getProduct = await getProductService();
+    const result = getProduct ? getProduct : [];
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Get Product successfull";
+    response.meta = { timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error in get product controller:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "get product failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: {
+        stackTrace: error.stack,
+      },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+exports.deleteProduct = async (req, res) => {
+   let response = getDefaultApiResponse();
+  try {
+    const deleteProduct = await deleteProductService(req);
+    const result = deleteProduct ? deleteProduct : null;
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Product successfully deleted";
+    response.meta = { timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error in delete Product:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Deleting product failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: {
+        stackTrace: error.stack,
+      },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+exports.getByIdProduct = async (req, res) => {
+   let response = getDefaultApiResponse();
+  try {
+    const singleProduct = await getByIdProductService(req.params.id);
+    if (!singleProduct) {
+      throw new Error("product not found");
+    }
+
+    const result = singleProduct ? singleProduct : null;
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Get by id product successfull";
+    response.meta = { timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error in get by id Product:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Get by id product failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: {
+        stackTrace: error.stack,
+      },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+exports.updateProduct = async (req, res) => {
+   let response = getDefaultApiResponse();
+  try {
+    const updateProduct = await productUpdateService(req);
+    const result = updateProduct ? updateProduct : null;
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Update product successfull";
+    response.meta = { timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error in Update product:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Update product failed";
     response.meta = {
       timestamp: new Date().toUTCString(),
       errorData: {
