@@ -32,6 +32,10 @@ exports.getByIdSubCategoryService = async (id) => {
 };
 
 
+exports.getSubCategoriesByCategoryIdService = async (id) => {
+  return await subCategoryModal.find({ category: id }); 
+};
+
 exports.SubCategoryUpdateService = async (req) => {
   try {
     

@@ -1,4 +1,11 @@
-const { createSubCategoryService, getSubCategoryService, SubCategoryUpdateService, getByIdSubCategoryService, deleteSubCategoryService, } = require("../services/subCategoryService.js");
+const {
+  createSubCategoryService,
+  getSubCategoryService,
+  getSubCategoriesByCategoryIdService,
+  SubCategoryUpdateService,
+  getByIdSubCategoryService,
+  deleteSubCategoryService,
+} = require("../services/subCategoryService.js");
 const responseApi = require("../helper/responseApi.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils.js");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
@@ -6,7 +13,7 @@ let response = getDefaultApiResponse();
 exports.addSubCategory = async (req, res) => {
   try {
     const createSubCategory = await createSubCategoryService(req);
-    const result= createSubCategory?createSubCategory:null
+    const result = createSubCategory ? createSubCategory : null;
     response.status = 200;
     response.success = true;
     response.data = result;
@@ -37,7 +44,7 @@ exports.createSubCategoryImage = async (req, res) => {
       addSubCategoryImage.files.path,
       "subcategory"
     );
-     const result= files?files:null
+    const result = files ? files : null;
     response.status = 200;
     response.success = true;
     response.data = result;
@@ -62,7 +69,6 @@ exports.createSubCategoryImage = async (req, res) => {
 };
 // /////////
 
-
 exports.getSubCategory = async (req, res) => {
   try {
     const getSubCategory = await getSubCategoryService();
@@ -74,9 +80,7 @@ exports.getSubCategory = async (req, res) => {
     response.message = "Sub Category Images successfully added";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
-    
   } catch (error) {
-    
     console.error("Error in get sub category controller:", error);
     response.status = 500;
     response.success = false;
@@ -123,8 +127,8 @@ exports.deleteSubCategory = async (req, res) => {
 exports.getByIdSubCategory = async (req, res) => {
   try {
     const singleSubCategory = await getByIdSubCategoryService(req.params.id);
-    if(!singleSubCategory){
-      throw new Error('Data not found')
+    if (!singleSubCategory) {
+      throw new Error("Data not found");
     }
 
     const result = singleSubCategory ? singleSubCategory : null;
@@ -151,10 +155,47 @@ exports.getByIdSubCategory = async (req, res) => {
   }
 };
 
+exports.getSubCategoriesByCategoryId = async (req, res) => {
+  try {
+    const subCategories = await getSubCategoriesByCategoryIdService(
+      req.params.id
+    );
+
+    if (!subCategories || subCategories.length === 0) {
+      response.status = 500;
+      response.success = false;
+      response.data = [];
+      response.error = "Subcategories not found for the given categoryId";
+      response.message = "Subcategories not found for the given categoryId";
+      return responseApi.errorResponse(res, response);
+    }
+
+    const result = subCategories;
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Subcategories fetched successfully";
+    response.meta = { timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error fetching subcategories by categoryId:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Fetching subcategories failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: { stackTrace: error.stack },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
 exports.updateSubCategory = async (req, res) => {
   try {
     const updateSubCategory = await SubCategoryUpdateService(req);
-    const result = updateSubCategory ? updateSubCategory :null;
+    const result = updateSubCategory ? updateSubCategory : null;
     response.status = 200;
     response.success = true;
     response.data = result;
@@ -177,4 +218,3 @@ exports.updateSubCategory = async (req, res) => {
     return responseApi.errorResponse(res, response);
   }
 };
-
