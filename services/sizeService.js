@@ -1,0 +1,71 @@
+const SizeModal = require("../models/sizeModel.js");
+
+exports.createSizeService = async (req) => {
+  try {
+    const sizeData = req.body;
+    const saveSize = await SizeModal.create(sizeData);
+    return saveSize;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+
+
+exports.getSizeService = async () => {
+  try {
+    const getSize = await SizeModal.find();
+
+    return getSize;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+
+exports.getByIdSizeService = async (id) => {
+  try {
+    return await SizeModal.findById(id);
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+
+exports.sizeUpdateService = async (req) => {
+  try {
+    
+    const { id } = req.params;
+    const { value, text } = req.body;
+
+    const updatedData = await SizeModal.findByIdAndUpdate(
+      id,
+       {
+        text: text,
+        value: value?.trim(),
+      },
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedData) {
+      throw new Error("Data not found");
+    }
+
+    return updatedData;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+
+exports.deleteSizeService = async (res) => {
+  try {
+    const deleteSize = await SizeModal.findByIdAndDelete(res.params.id);
+    if (!deleteSize) {
+      throw new Error("Size Data not found");
+    }
+    return deleteSize;
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
+

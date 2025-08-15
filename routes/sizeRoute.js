@@ -1,0 +1,12 @@
+const size = require("../controllers/sizeController");
+const upload = require("../utils/upload");
+const { authenticateToken } = require("../middlewares/authmiddleware");
+const sizeRoute = require("express").Router();
+
+sizeRoute.post("/add-size", size.addSize);
+sizeRoute.get("/", size.getSize);
+sizeRoute.put("/:id", authenticateToken, size.updateSize);
+sizeRoute.get("/:id", authenticateToken, size.getByIdSize);
+sizeRoute.delete("/:id", authenticateToken, size.deleteSize);
+
+module.exports = sizeRoute;

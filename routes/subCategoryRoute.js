@@ -13,6 +13,10 @@ subCategoryRoute.post(
 subCategoryRoute.get("/", subCategory.getSubCategory);
 subCategoryRoute.put("/:id", authenticateToken, subCategory.updateSubCategory);
 subCategoryRoute.get("/:id", authenticateToken, subCategory.getByIdSubCategory);
-subCategoryRoute.delete("/:id", authenticateToken, subCategory.deleteSubCategory);
+subCategoryRoute.delete(
+  "/:id",
+  authenticateToken,
+  subCategory.deleteSubCategory
+);
 
 module.exports = subCategoryRoute;
