@@ -36,11 +36,12 @@ exports.getByIdCategoryService = async (id) => {
 exports.categoryUpdateService = async (req) => {
   try {
     const { id } = req.params;
-    const { value, text } = req.body;
+    const {image, value, text } = req.body;
 
     const updatedData = await categoryModal.findByIdAndUpdate(
       id,
       {
+        image:image,
         text: text,
         value: value?.trim(),
       },

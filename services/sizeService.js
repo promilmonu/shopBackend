@@ -10,8 +10,6 @@ exports.createSizeService = async (req) => {
   }
 };
 
-
-
 exports.getSizeService = async () => {
   try {
     const getSize = await SizeModal.find();
@@ -22,7 +20,6 @@ exports.getSizeService = async () => {
   }
 };
 
-
 exports.getByIdSizeService = async (id) => {
   try {
     return await SizeModal.findById(id);
@@ -31,17 +28,15 @@ exports.getByIdSizeService = async (id) => {
   }
 };
 
-
 exports.sizeUpdateService = async (req) => {
   try {
-    
     const { id } = req.params;
-    const {subcategory, value, text } = req.body;
+    const { subcategory, value, text } = req.body;
 
     const updatedData = await SizeModal.findByIdAndUpdate(
       id,
-       {
-        subcategory:subcategory,
+      {
+        subcategory: subcategory,
         text: text,
         value: value?.trim(),
       },
@@ -69,4 +64,3 @@ exports.deleteSizeService = async (res) => {
     throw new Error(error.message);
   }
 };
-
