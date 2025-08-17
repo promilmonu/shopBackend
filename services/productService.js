@@ -1,8 +1,8 @@
 const productModal = require("../models/product.js");
 exports.addProductService = async (req) => {
   try {
-    const aboutData = req.body;
-    const saveProduct = await productModal.create(aboutData);
+    const aboutProduct = req.body;
+    const saveProduct = await productModal.create(aboutProduct);
     return saveProduct;
   } catch (error) {
     throw new Error(error.message);
@@ -30,14 +30,11 @@ exports.getByIdProductService = async (id) => {
 exports.productUpdateService = async (req) => {
   try {
     const { id } = req.params;
-    const { value, text } = req.body;
+    
 
     const updatedData = await productModal.findByIdAndUpdate(
       id,
-      {
-        text: text,
-        value: value?.trim(),
-      },
+    req.body,  
       { new: true, runValidators: true }
     );
 

@@ -156,7 +156,9 @@ exports.getByIdSubCategory = async (req, res) => {
 };
 
 exports.getSubCategoriesByCategoryId = async (req, res) => {
+   
   try {
+      
     const subCategories = await getSubCategoriesByCategoryIdService(
       req.params.id
     );

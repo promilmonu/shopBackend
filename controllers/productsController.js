@@ -13,7 +13,7 @@ exports.addProduct = async (req, res) => {
   let response = getDefaultApiResponse();
   try {
     const createProduct = await addProductService(req);
-const result= createProduct?createProduct:null
+    const result = createProduct ? createProduct : null;
 
     response.status = 200;
     response.success = true;
@@ -80,7 +80,7 @@ exports.addProductImageController = async (req, res) => {
 };
 
 exports.getProduct = async (req, res) => {
-   let response = getDefaultApiResponse();
+  let response = getDefaultApiResponse();
   try {
     const getProduct = await getProductService();
     const result = getProduct ? getProduct : [];
@@ -108,7 +108,7 @@ exports.getProduct = async (req, res) => {
 };
 
 exports.deleteProduct = async (req, res) => {
-   let response = getDefaultApiResponse();
+  let response = getDefaultApiResponse();
   try {
     const deleteProduct = await deleteProductService(req);
     const result = deleteProduct ? deleteProduct : null;
@@ -136,7 +136,7 @@ exports.deleteProduct = async (req, res) => {
 };
 
 exports.getByIdProduct = async (req, res) => {
-   let response = getDefaultApiResponse();
+  let response = getDefaultApiResponse();
   try {
     const singleProduct = await getByIdProductService(req.params.id);
     if (!singleProduct) {
@@ -168,7 +168,7 @@ exports.getByIdProduct = async (req, res) => {
 };
 
 exports.updateProduct = async (req, res) => {
-   let response = getDefaultApiResponse();
+  let response = getDefaultApiResponse();
   try {
     const updateProduct = await productUpdateService(req);
     const result = updateProduct ? updateProduct : null;

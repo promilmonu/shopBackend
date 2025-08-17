@@ -1,12 +1,16 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-const colorSchema = new mongoose.Schema({
-  name: {
-    type: String,
-    required: true
+const colorSchema = new mongoose.Schema(
+  {
+    name: {
+      type: String,
+      required: true,
+    },
+    hexCode: String,
   },
-  hexCode: String,
-  
-});
+  {
+    timestamps: true,
+  }
+);
 
-module.exports = mongoose.model('Color', colorSchema);
+module.exports = mongoose.model("Color", colorSchema);

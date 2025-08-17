@@ -33,6 +33,7 @@ exports.getByIdSubCategoryService = async (id) => {
 
 
 exports.getSubCategoriesByCategoryIdService = async (id) => {
+
   return await subCategoryModal.find({ category: id }); 
 };
 
@@ -40,11 +41,12 @@ exports.SubCategoryUpdateService = async (req) => {
   try {
     
     const { id } = req.params;
-    const { value, text } = req.body;
+    const { category, value, text } = req.body;
 
     const updatedData = await subCategoryModal.findByIdAndUpdate(
       id,
        {
+        category:category,
         text: text,
         value: value?.trim(),
       },

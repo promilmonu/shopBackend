@@ -36,11 +36,12 @@ exports.sizeUpdateService = async (req) => {
   try {
     
     const { id } = req.params;
-    const { value, text } = req.body;
+    const {subcategory, value, text } = req.body;
 
     const updatedData = await SizeModal.findByIdAndUpdate(
       id,
        {
+        subcategory:subcategory,
         text: text,
         value: value?.trim(),
       },

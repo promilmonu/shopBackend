@@ -1,9 +1,16 @@
 const subCategory = require("../controllers/subCategoryController");
 const upload = require("../utils/upload");
 const { authenticateToken } = require("../middlewares/authmiddleware");
+const ValidationBluePrint = require("../middlewares/validationBluePrint.middleware");
+const AuthorizationMiddleware = require("../middlewares/authorization.middleware");
 const subCategoryRoute = require("express").Router();
 
-subCategoryRoute.post("/add-subcategory", subCategory.addSubCategory);
+subCategoryRoute.post(
+  "/add-subcategory",
+  ValidationBluePrint.addSubCategorySchema(),
+  AuthorizationMiddleware.schemaValidation,
+  subCategory.addSubCategory
+);
 
 subCategoryRoute.post(
   "/add-subcategory-image",
@@ -11,12 +18,32 @@ subCategoryRoute.post(
   subCategory.createSubCategoryImage
 );
 subCategoryRoute.get("/", subCategory.getSubCategory);
-subCategoryRoute.put("/:id", authenticateToken, subCategory.updateSubCategory);
-subCategoryRoute.get("/:id", authenticateToken, subCategory.getByIdSubCategory);
-subCategoryRoute.get("/categoryId/:id", authenticateToken, subCategory.getSubCategoriesByCategoryId);
+subCategoryRoute.put(
+  "/:id",
+  authenticateToken,
+  ValidationBluePrint.addSubCategorySchema(),
+  AuthorizationMiddleware.schemaValidation,
+  subCategory.updateSubCategory
+);
+subCategoryRoute.get(
+  "/:id",
+  authenticateToken,
+  ValidationBluePrint.subCategoryIdSchema(),
+  AuthorizationMiddleware.schemaValidation,
+  subCategory.getByIdSubCategory
+);
+subCategoryRoute.get(
+  "/categoryId/:id",
+  authenticateToken,
+  ValidationBluePrint.subCategoryIdSchema(),
+  AuthorizationMiddleware.schemaValidation,
+  subCategory.getSubCategoriesByCategoryId
+);
 subCategoryRoute.delete(
   "/:id",
   authenticateToken,
+  ValidationBluePrint.subCategoryIdSchema(),
+  AuthorizationMiddleware.schemaValidation,
   subCategory.deleteSubCategory
 );
 
