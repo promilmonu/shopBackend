@@ -1,4 +1,10 @@
-const { createCategoryService, getByIdCategoryService, deleteCategoryService, getCategoryService, categoryUpdateService } = require("../services/categoryService");
+const {
+  createCategoryService,
+  getByIdCategoryService,
+  deleteCategoryService,
+  getCategoryService,
+  categoryUpdateService,
+} = require("../services/categoryService");
 const responseApi = require("../helper/responseApi.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
@@ -6,7 +12,7 @@ let response = getDefaultApiResponse();
 exports.addCategory = async (req, res) => {
   try {
     const createCategory = await createCategoryService(req);
-    const result= createCategory?createCategory:null
+    const result = createCategory ? createCategory : null;
 
     response.status = 200;
     response.success = true;
@@ -35,7 +41,7 @@ exports.createCategoryImage = async (req, res) => {
   try {
     const addCategoryImage = { files: req.file };
     const files = await uploadResult(addCategoryImage.files.path, "category");
-    const result= files?files:null
+    const result = files ? files : null;
     response.status = 200;
     response.success = true;
     response.data = result;
@@ -70,9 +76,7 @@ exports.getCategory = async (req, res) => {
     response.message = "Category Images successfully added";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
-    
   } catch (error) {
-    
     console.error("Error in get category controller:", error);
     response.status = 500;
     response.success = false;
@@ -119,8 +123,8 @@ exports.deleteCategory = async (req, res) => {
 exports.getByIdCategory = async (req, res) => {
   try {
     const singleCategory = await getByIdCategoryService(req.params.id);
-    if(!singleCategory){
-      throw new Error('Data not found')
+    if (!singleCategory) {
+      throw new Error("Data not found");
     }
 
     const result = singleCategory ? singleCategory : null;
@@ -150,7 +154,7 @@ exports.getByIdCategory = async (req, res) => {
 exports.updateCategory = async (req, res) => {
   try {
     const updateCategory = await categoryUpdateService(req);
-    const result = updateCategory ? updateCategory :null;
+    const result = updateCategory ? updateCategory : null;
     response.status = 200;
     response.success = true;
     response.data = result;
@@ -173,4 +177,3 @@ exports.updateCategory = async (req, res) => {
     return responseApi.errorResponse(res, response);
   }
 };
-

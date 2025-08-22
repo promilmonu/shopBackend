@@ -13,7 +13,7 @@ const subCategorySchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
-    text: {
+    label: {
       type: String,
       unique: true,
       required: true,

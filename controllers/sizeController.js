@@ -4,6 +4,7 @@ const {
   sizeUpdateService,
   getByIdSizeService,
   deleteSizeService,
+  getSizeBySubCategoryIdService
 } = require("../services/sizeService.js");
 const responseApi = require("../helper/responseApi.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils.js");
@@ -143,6 +144,46 @@ exports.updateSize = async (req, res) => {
       errorData: {
         stackTrace: error.stack,
       },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+
+exports.getSizeBySubCategoryId = async (req, res) => {
+   
+  try {
+      
+    const subCategories = await getSizeBySubCategoryIdService(
+      req.params.id
+    );
+
+    if (!subCategories || subCategories.length === 0) {
+      response.status = 500;
+      response.success = false;
+      response.data = [];
+      response.error = "Subcategories not found for the given categoryId";
+      response.message = "Subcategories not found for the given categoryId";
+      return responseApi.errorResponse(res, response);
+    }
+
+    const result = subCategories;
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Subcategories fetched successfully";
+    response.meta = { timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error fetching subcategories by categoryId:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Fetching subcategories failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: { stackTrace: error.stack },
     };
     return responseApi.errorResponse(res, response);
   }

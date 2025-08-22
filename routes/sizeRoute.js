@@ -9,4 +9,10 @@ sizeRoute.put("/:id", authenticateToken, size.updateSize);
 sizeRoute.get("/:id", authenticateToken, size.getByIdSize);
 sizeRoute.delete("/:id", authenticateToken, size.deleteSize);
 
+sizeRoute.get(
+  "/subcategoryId/:id",
+  authenticateToken,
+  size.getSizeBySubCategoryId
+);
+
 module.exports = sizeRoute;

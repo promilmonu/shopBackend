@@ -4,7 +4,7 @@ exports.createCategoryService = async (req) => {
   try {
     const categoryData = {
       value: req.body.value?.trim(),
-      text: req.body.text,
+      label: req.body.label,
       image: req.body.image,
     };
 
@@ -36,13 +36,13 @@ exports.getByIdCategoryService = async (id) => {
 exports.categoryUpdateService = async (req) => {
   try {
     const { id } = req.params;
-    const {image, value, text } = req.body;
+    const {image, value, label } = req.body;
 
     const updatedData = await categoryModal.findByIdAndUpdate(
       id,
       {
         image:image,
-        text: text,
+        label: label,
         value: value?.trim(),
       },
       { new: true, runValidators: true }

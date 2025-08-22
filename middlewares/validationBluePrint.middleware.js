@@ -17,7 +17,7 @@ class ValidationBluePrint {
   
   static addSubCategorySchema() {
     return [
-      body("text")
+      body("label")
         .notEmpty()
         .withMessage("Text is required")
         .isString()

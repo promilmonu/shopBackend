@@ -1,3 +1,4 @@
+const sizeModel = require("../models/sizeModel.js");
 const SizeModal = require("../models/sizeModel.js");
 
 exports.createSizeService = async (req) => {
@@ -31,13 +32,13 @@ exports.getByIdSizeService = async (id) => {
 exports.sizeUpdateService = async (req) => {
   try {
     const { id } = req.params;
-    const { subcategory, value, text } = req.body;
+    const { subcategory, value, label } = req.body;
 
     const updatedData = await SizeModal.findByIdAndUpdate(
       id,
       {
         subcategory: subcategory,
-        text: text,
+        label: label,
         value: value?.trim(),
       },
       { new: true, runValidators: true }
@@ -63,4 +64,10 @@ exports.deleteSizeService = async (res) => {
   } catch (error) {
     throw new Error(error.message);
   }
+};
+
+
+exports.getSizeBySubCategoryIdService = async (id) => {
+
+  return await sizeModel.find({ subcategory: id }); 
 };

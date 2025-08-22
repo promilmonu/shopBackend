@@ -4,7 +4,7 @@ exports.createBrandervice = async (req) => {
   try {
     const brandData = {
       value: req.body.value?.trim(),
-      text: req.body.text,
+      label: req.body.label,
       image: req.body.image,
     };
 
@@ -36,12 +36,12 @@ exports.getByIdBrandService = async (id) => {
 exports.brandUpdateService = async (req) => {
   try {
     const { id } = req.params;
-    const { value, text } = req.body;
+    const { value, label } = req.body;
 
     const updatedData = await brandModal.findByIdAndUpdate(
       id,
       {
-        text: text,
+        label: label,
         value: value?.trim(),
       },
       { new: true, runValidators: true }
