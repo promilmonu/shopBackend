@@ -6,7 +6,7 @@ const brandRoute = require("express").Router();
 brandRoute.post("/add-brand", brand.addBrand);
 brandRoute.get("/", brand.getBrand);
 brandRoute.put("/:id", authenticateToken, brand.updateBrand);
-brandRoute.get("/:id", authenticateToken, brand.getByIdBrand);
+brandRoute.get("/:id", brand.getByIdBrand);
 brandRoute.delete("/:id", authenticateToken, brand.deleteBrand);
 
 module.exports = brandRoute;

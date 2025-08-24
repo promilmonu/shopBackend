@@ -1,7 +1,6 @@
 exports.paging = async (req) => {
   let page, limit, skip;
-console.log(req.query.page)
-console.log(req.query.limit)
+
   if (req.query.page) {
     page = parseInt(req.query.page);
     limit = parseInt(req.query.limit || 10);

@@ -7,7 +7,9 @@ const subCategoryRoute = require("express").Router();
 
 subCategoryRoute.post(
   "/add-subcategory",
+  authenticateToken,
   ValidationBluePrint.addSubCategorySchema(),
+
   AuthorizationMiddleware.schemaValidation,
   subCategory.addSubCategory
 );
@@ -15,6 +17,7 @@ subCategoryRoute.post(
 subCategoryRoute.post(
   "/add-subcategory-image",
   upload.single("subcategory-Image"),
+  authenticateToken,
   subCategory.createSubCategoryImage
 );
 subCategoryRoute.get("/", subCategory.getSubCategory);
@@ -27,14 +30,14 @@ subCategoryRoute.put(
 );
 subCategoryRoute.get(
   "/:id",
-  authenticateToken,
+
   ValidationBluePrint.subCategoryIdSchema(),
   AuthorizationMiddleware.schemaValidation,
   subCategory.getByIdSubCategory
 );
 subCategoryRoute.get(
   "/categoryId/:id",
-  authenticateToken,
+
   ValidationBluePrint.subCategoryIdSchema(),
   AuthorizationMiddleware.schemaValidation,
   subCategory.getSubCategoriesByCategoryId
