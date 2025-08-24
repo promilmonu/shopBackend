@@ -25,7 +25,7 @@ userSchema = new mongooges.Schema(
 
   {
     timestamps: true,
-  }
+  },{ versionKey: false }
 );
 
 const UserModel = mongooges.model("User", userSchema);

@@ -5,6 +5,7 @@ const bcrypt = require("bcrypt");
 const jwtUtils = require("../utils/jwtUtils.js");
 const jwt = require("jsonwebtoken");
 const { getDefaultApiResponse } = require("../utils/globalutils");
+
 exports.registerUsers = async (req, res) => {
   let response = getDefaultApiResponse();
 
@@ -26,15 +27,13 @@ exports.registerUsers = async (req, res) => {
       response.success = false;
       response.message = "User already exists";
       response.meta = { timestamp: new Date().toUTCString() };
-      errorResponse(res, response);
-      return;
+      return errorResponse(res, response);
     }
 
     // Hash the password
-
     const salt = await bcrypt.genSalt(10);
-
     const hashPassword = await bcrypt.hash(password, salt);
+
     // Create user payload
     const userPayload = {
       userName,
@@ -52,14 +51,14 @@ exports.registerUsers = async (req, res) => {
     response.message = "User registered successfully";
     response.meta = { timestamp: new Date().toUTCString() };
 
-    successResponse(res, response);
+    return successResponse(res, response);
   } catch (error) {
     response.status = 500;
     response.success = false;
     response.error = error.message;
     response.message = "User registration failed";
     response.meta = { timestamp: new Date().toUTCString() };
-    errorResponse(res, response);
+    return errorResponse(res, response);
   }
 };
 
@@ -88,17 +87,14 @@ exports.loginUser = async (req, res) => {
     const token = jwtUtils.generateToken(loginUser);
     const refreshToken = jwtUtils.generateRefreshToken(loginUser);
 
-    // Ensure refresh tokens array exists
-    if (!loginUser.refreshToken) {
-      loginUser.refreshToken = [];
-    }
+    // Ensure refreshToken array exists, then add the new one
+    const updatedTokens = [...(loginUser.refreshToken || []), refreshToken];
 
-    // Push new refresh token and save user
-    loginUser.refreshToken.push(refreshToken);
-    await loginUser.save();
+    await UserModel.findByIdAndUpdate(loginUser._id, {
+      $set: { refreshToken: updatedTokens }
+    });
 
     const { userName, email, role } = loginUser;
-
     const user = { userName, email, role };
 
     const data = { token, refreshToken, user };
@@ -114,9 +110,7 @@ exports.loginUser = async (req, res) => {
     response.success = false;
     response.error = error.message;
     response.message = "User login failed";
-    response.meta = {
-      timestamp: new Date().toUTCString(),
-    };
+    response.meta = { timestamp: new Date().toUTCString() };
     return errorResponse(res, response);
   }
 };
@@ -124,6 +118,7 @@ exports.loginUser = async (req, res) => {
 exports.refreshToken = async (req, res) => {
   let response = getDefaultApiResponse();
   const { refreshToken } = req.body;
+
   if (!refreshToken) {
     response.status = 400;
     response.success = false;
@@ -135,6 +130,7 @@ exports.refreshToken = async (req, res) => {
   try {
     const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
     const user = await UserModel.findById(decoded.id);
+
     if (!user || !user.refreshToken.includes(refreshToken)) {
       response.status = 403;
       response.success = false;
@@ -146,14 +142,16 @@ exports.refreshToken = async (req, res) => {
     const newAccessToken = jwtUtils.generateToken(user);
     const newRefreshToken = jwtUtils.generateRefreshToken(user);
 
-    // Replace the old refresh token with the new one
-    user.refreshToken = user.refreshToken.filter(
-      (token) => token !== refreshToken
-    );
-    user.refreshToken.push(newRefreshToken);
-    await user.save();
+    // Replace old token with new one
+    const updatedTokens = user.refreshToken.filter(t => t !== refreshToken);
+    updatedTokens.push(newRefreshToken);
+
+    await UserModel.findByIdAndUpdate(user._id, {
+      $set: { refreshToken: updatedTokens }
+    });
 
     const data = { accessToken: newAccessToken, refreshToken: newRefreshToken };
+
     response.status = 200;
     response.success = true;
     response.data = data;
