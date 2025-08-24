@@ -9,11 +9,11 @@ exports.addProductService = async (req) => {
   }
 };
 
-exports.getProductService = async () => {
+exports.getProductService = async (skip, limit) => {
   try {
-    const getProduct = await productModal.find();
-
-    return getProduct;
+    const getProduct = await productModal.find().skip(skip).limit(limit);
+    const totalCount = await productModal.countDocuments();
+    return {getProduct, totalCount};
   } catch (error) {
     throw new Error(error.message);
   }

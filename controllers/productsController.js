@@ -6,6 +6,7 @@ const {
   productUpdateService,
 } = require("../services/productService");
 const responseApi = require("../helper/responseApi.ts");
+const {paging} = require("../helper/paging.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
 
@@ -80,15 +81,16 @@ exports.addProductImageController = async (req, res) => {
 };
 
 exports.getProduct = async (req, res) => {
+  const { page, limit, skip } = await paging(req);
   let response = getDefaultApiResponse();
   try {
-    const getProduct = await getProductService();
+    const {getProduct, totalCount} = await getProductService(skip, limit);
     const result = getProduct ? getProduct : [];
     response.status = 200;
     response.success = true;
     response.data = result;
     response.message = "Get Product successfull";
-    response.meta = { timestamp: new Date().toUTCString() };
+    response.meta = {   page, limit, skip, totalCount,timestamp: new Date().toUTCString(), };
     return responseApi.successResponse(res, response);
   } catch (error) {
     console.error("Error in get product controller:", error);
