@@ -6,6 +6,7 @@ const {
   categoryUpdateService,
 } = require("../services/categoryService");
 const responseApi = require("../helper/responseApi.ts");
+const {paging} = require("../helper/paging.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
 let response = getDefaultApiResponse();
@@ -67,14 +68,15 @@ exports.createCategoryImage = async (req, res) => {
 
 exports.getCategory = async (req, res) => {
   try {
-    const getCategory = await getCategoryService();
+    const { page, limit, skip } = await paging(req);
+    const {getCategory, totalDocs} = await getCategoryService(skip, limit);
     const result = getCategory ? getCategory : [];
 
     response.status = 200;
     response.success = true;
     response.data = result;
     response.message = "Category Images successfully added";
-    response.meta = { timestamp: new Date().toUTCString() };
+    response.meta = { timestamp: new Date().toUTCString(), page, limit, skip, totalDocs };
     return responseApi.successResponse(res, response);
   } catch (error) {
     console.error("Error in get category controller:", error);

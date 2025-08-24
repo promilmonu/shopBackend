@@ -11,12 +11,23 @@ exports.addProductService = async (req) => {
 
 exports.getProductService = async (skip, limit) => {
   try {
-    const getProduct = await productModal.find().skip(skip).limit(limit);
-    const totalCount = await productModal.countDocuments();
-    return {getProduct, totalCount};
-  } catch (error) {
-    throw new Error(error.message);
-  }
+      let query = productModal.find();
+  
+      if (skip !== undefined && skip !== null) {
+        query = query.skip(Number(skip));
+      }
+      if (limit !== undefined && limit !== null) {
+        query = query.limit(Number(limit));
+      }
+  
+      const getProduct = await query;
+      const totalDocs = await productModal.countDocuments();
+  
+      return { getProduct, totalDocs };
+    } catch (error) {
+      throw new Error(error.message);
+    }
+  
 };
 
 exports.getByIdProductService = async (id) => {

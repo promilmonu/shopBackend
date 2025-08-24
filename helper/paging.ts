@@ -1,7 +1,18 @@
 exports.paging = async (req) => {
-  const page = parseInt(req.query.page) || 1;
-  const limit = parseInt(req.query.limit) || 10;
-  const skip = (page - 1) * limit;
+  let page, limit, skip;
+console.log(req.query.page)
+console.log(req.query.limit)
+  if (req.query.page) {
+    page = parseInt(req.query.page);
+    limit = parseInt(req.query.limit || 10);
+    skip = (page - 1) * limit;
+  } else {
+    // No pagination → return undefined values
+    page = undefined;
+    limit = undefined;
+    skip = undefined;
+  }
+
   return { page, limit, skip };
 };
 

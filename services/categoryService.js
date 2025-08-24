@@ -15,15 +15,26 @@ exports.createCategoryService = async (req) => {
   }
 };
 
-exports.getCategoryService = async () => {
+exports.getCategoryService = async (skip, limit) => {
   try {
-    const getCategory = await categoryModal.find();
+    let query = categoryModal.find();
 
-    return getCategory;
+    if (skip !== undefined && skip !== null) {
+      query = query.skip(Number(skip));
+    }
+    if (limit !== undefined && limit !== null) {
+      query = query.limit(Number(limit));
+    }
+
+    const getCategory = await query;
+    const totalDocs = await categoryModal.countDocuments();
+
+    return { getCategory, totalDocs };
   } catch (error) {
     throw new Error(error.message);
   }
 };
+
 
 exports.getByIdCategoryService = async (id) => {
   try {
