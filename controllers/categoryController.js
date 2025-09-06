@@ -69,14 +69,14 @@ exports.createCategoryImage = async (req, res) => {
 exports.getCategory = async (req, res) => {
   try {
     const { page, limit, skip } = await paging(req);
-    const {getCategory, totalDocs} = await getCategoryService(skip, limit);
+    const {getCategory, totalCounts} = await getCategoryService(skip, limit);
     const result = getCategory ? getCategory : [];
 
     response.status = 200;
     response.success = true;
     response.data = result;
     response.message = "Category Images successfully added";
-    response.meta = { timestamp: new Date().toUTCString(), page, limit, skip, totalDocs };
+    response.meta = { timestamp: new Date().toUTCString(), page, limit, skip, totalCounts };
     return responseApi.successResponse(res, response);
   } catch (error) {
     console.error("Error in get category controller:", error);

@@ -11,23 +11,22 @@ exports.addProductService = async (req) => {
 
 exports.getProductService = async (skip, limit) => {
   try {
-      let query = productModal.find();
-  
-      if (skip !== undefined && skip !== null) {
-        query = query.skip(Number(skip));
-      }
-      if (limit !== undefined && limit !== null) {
-        query = query.limit(Number(limit));
-      }
-  
-      const getProduct = await query;
-      const totalDocs = await productModal.countDocuments();
-  
-      return { getProduct, totalDocs };
-    } catch (error) {
-      throw new Error(error.message);
+    let query = productModal.find();
+
+    if (skip !== undefined && skip !== null) {
+      query = query.skip(Number(skip));
     }
-  
+    if (limit !== undefined && limit !== null) {
+      query = query.limit(Number(limit));
+    }
+
+    const getProduct = await query;
+    const totalCount = await productModal.countDocuments();
+
+    return { getProduct, totalCount };
+  } catch (error) {
+    throw new Error(error.message);
+  }
 };
 
 exports.getByIdProductService = async (id) => {
@@ -37,17 +36,36 @@ exports.getByIdProductService = async (id) => {
     throw new Error(error.message);
   }
 };
+exports.getProductBySubCategoryService = async (id, skip, limit) => {
+  try {
+    let query = productModal.find({ subcategory: id });
+
+    if (skip !== undefined && skip !== null) {
+      query = query.skip(Number(skip));
+    }
+
+    if (limit !== undefined && limit !== null) {
+      query = query.limit(Number(limit));
+    }
+
+    const getProductBySubCategory = await query;
+
+    const totalCount = await productModal.countDocuments({ subcategory: id });
+
+    return { getProductBySubCategory, totalCount };
+  } catch (error) {
+    throw new Error(error.message);
+  }
+};
 
 exports.productUpdateService = async (req) => {
   try {
     const { id } = req.params;
-    
 
-    const updatedData = await productModal.findByIdAndUpdate(
-      id,
-    req.body,  
-      { new: true, runValidators: true }
-    );
+    const updatedData = await productModal.findByIdAndUpdate(id, req.body, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!updatedData) throw new Error("Data not found");
 

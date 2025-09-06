@@ -11,11 +11,21 @@ exports.createSizeService = async (req) => {
   }
 };
 
-exports.getSizeService = async () => {
+exports.getSizeService = async (skip, limit) => {
   try {
-    const getSize = await SizeModal.find();
 
-    return getSize;
+  let query = SizeModal.find();
+    if (skip !== undefined && skip !== null) {
+      query = query.skip(Number(skip));
+    }
+    if (limit !== undefined && limit !== null) {
+      query = query.limit(Number(limit));
+    }
+    const getSize = await query;
+    const totalCounts = await SizeModal.countDocuments();
+    return { getSize, totalCounts };
+
+    
   } catch (error) {
     throw new Error(error.message);
   }

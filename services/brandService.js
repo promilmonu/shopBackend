@@ -15,11 +15,18 @@ exports.createBrandervice = async (req) => {
   }
 };
 
-exports.getBrandService = async () => {
+exports.getBrandService = async (skip, limit) => {
   try {
-    const getBrand = await brandModal.find();
-
-    return getBrand;
+    let query = brandModal.find();
+    if (skip !== undefined && skip !== null) {
+      query = query.skip(Number(skip));
+    }
+    if (limit !== undefined && limit !== null) {
+      query = query.limit(Number(limit));
+    }
+    const getBrand = await query;
+    const totalCounts = await brandModal.countDocuments();
+    return { getBrand, totalCounts };
   } catch (error) {
     throw new Error(error.message);
   }

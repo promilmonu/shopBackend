@@ -8,6 +8,7 @@ const {
 } = require("../services/subCategoryService.js");
 const responseApi = require("../helper/responseApi.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils.js");
+const {paging} = require("../helper/paging.ts");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
 let response = getDefaultApiResponse();
 exports.addSubCategory = async (req, res) => {
@@ -71,14 +72,15 @@ exports.createSubCategoryImage = async (req, res) => {
 
 exports.getSubCategory = async (req, res) => {
   try {
-    const getSubCategory = await getSubCategoryService();
-    const result = getSubCategory ? getSubCategory : [];
-
+    const { page, limit, skip } = await paging(req);
+     const {getsubCategory, totalCounts} = await getSubCategoryService(skip, limit);
+    const result = getsubCategory ? getsubCategory : [];
+ 
     response.status = 200;
     response.success = true;
     response.data = result;
     response.message = "Sub Category Images successfully added";
-    response.meta = { timestamp: new Date().toUTCString() };
+    response.meta = { timestamp: new Date().toUTCString(), page, limit, skip, totalCounts};
     return responseApi.successResponse(res, response);
   } catch (error) {
     console.error("Error in get sub category controller:", error);

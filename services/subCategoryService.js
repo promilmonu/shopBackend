@@ -12,11 +12,19 @@ exports.createSubCategoryService = async (req) => {
 
 
 
-exports.getSubCategoryService = async () => {
+exports.getSubCategoryService = async (skip, limit) => {
   try {
-    const getsubCategory = await subCategoryModal.find();
+   let query = subCategoryModal.find();
+    if (skip !== undefined && skip !== null) {
+      query = query.skip(Number(skip));
+    }
+    if (limit !== undefined && limit !== null) {
+      query = query.limit(Number(limit));
+    }
+    const getsubCategory = await query;
+    const totalCounts = await subCategoryModal.countDocuments();
+    return { getsubCategory, totalCounts };
 
-    return getsubCategory;
   } catch (error) {
     throw new Error(error.message);
   }

@@ -4,6 +4,7 @@ const {
   deleteProductService,
   getByIdProductService,
   productUpdateService,
+  getProductBySubCategoryService
 } = require("../services/productService");
 const responseApi = require("../helper/responseApi.ts");
 const {paging} = require("../helper/paging.ts");
@@ -159,6 +160,39 @@ exports.getByIdProduct = async (req, res) => {
     response.data = null;
     response.error = error.message;
     response.message = "Get by id product failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: {
+        stackTrace: error.stack,
+      },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+exports.getProductBySubCategory = async (req, res) => {
+  let response = getDefaultApiResponse();
+  try {
+    const { page, limit, skip } = await paging(req);
+    const {getProductBySubCategory, totalCount} = await getProductBySubCategoryService(req.params.id, skip, limit);
+    if (!getProductBySubCategory) {
+      throw new Error("product not found");
+    }
+
+    const result = getProductBySubCategory ? getProductBySubCategory : null;
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Get by subcategory product successfull";
+    response.meta = {   page, limit, skip, totalCount,timestamp: new Date().toUTCString(), };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error in get by subcategory Product:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Get by subcategory product failed";
     response.meta = {
       timestamp: new Date().toUTCString(),
       errorData: {

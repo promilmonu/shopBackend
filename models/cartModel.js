@@ -1,0 +1,28 @@
+const mongoose = require("mongoose");
+
+const cartSchema = new mongoose.Schema(
+  {
+    product: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Product",
+      required: true,
+    },
+    quantity: { type: Number, required: true, min: 1, default: 1 },
+    color:{type: String, required: true},
+    size: { type: String, required: true },
+    // userId: {
+    //   type: mongoose.Schema.Types.ObjectId,
+    //   ref: "User",
+    //   required: true,
+    // },
+    totalPrice: { type: Number,  min: 0 },
+    addedAt: { type: Date, default: Date.now },
+    updatedAt: { type: Date, default: Date.now },
+    
+  },
+  {
+    timestamps: true,
+  }
+);
+
+module.exports = mongoose.model("Cart", cartSchema);

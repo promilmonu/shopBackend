@@ -27,9 +27,9 @@ exports.getCategoryService = async (skip, limit) => {
     }
 
     const getCategory = await query;
-    const totalDocs = await categoryModal.countDocuments();
+    const totalCounts = await categoryModal.countDocuments();
 
-    return { getCategory, totalDocs };
+    return { getCategory, totalCounts };
   } catch (error) {
     throw new Error(error.message);
   }

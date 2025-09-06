@@ -8,6 +8,7 @@ const {
 } = require("../services/sizeService.js");
 const responseApi = require("../helper/responseApi.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils.js");
+const {paging} = require("../helper/paging.ts");
 let response = getDefaultApiResponse();
 exports.addSize = async (req, res) => {
   try {
@@ -38,14 +39,15 @@ exports.addSize = async (req, res) => {
 
 exports.getSize = async (req, res) => {
   try {
-    const getSize = await getSizeService();
+    const { page, limit, skip } = await paging(req);
+    const {getSize, totalCounts} = await getSizeService(skip, limit);
     const result = getSize ? getSize : [];
 
     response.status = 200;
     response.success = true;
     response.data = result;
     response.message = "Size successfully added";
-    response.meta = { timestamp: new Date().toUTCString() };
+    response.meta = { timestamp: new Date().toUTCString(), page, limit, skip, totalCounts  };
     return responseApi.successResponse(res, response);
   } catch (error) {
     console.error("Error in get size:", error);

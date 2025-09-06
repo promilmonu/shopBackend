@@ -1,5 +1,6 @@
 const { createBrandervice, getBrandService, getByIdBrandService, brandUpdateService, deleteBrandService } = require("../services/brandService.js");
 const responseApi = require("../helper/responseApi.ts");
+const {paging} = require("../helper/paging.ts");
 const { getDefaultApiResponse } = require("../utils/globalutils.js");
 const { uploadResult } = require("../helper/cloudinaryUpload.js");
 let response = getDefaultApiResponse();
@@ -33,13 +34,14 @@ exports.addBrand = async (req, res) => {
 
 exports.getBrand = async (req, res) => {
   try {
-    const getBrand = await getBrandService();
+const { page, limit, skip } = await paging(req);
+    const {getBrand, totalCounts} = await getBrandService(skip, limit);
     const result = getBrand ? getBrand : [];
     response.status = 200;
     response.success = true;
     response.data = result;
     response.message = "Get brand successfull";
-    response.meta = { timestamp: new Date().toUTCString() };
+    response.meta = { timestamp: new Date().toUTCString(), page, limit, skip, totalCounts };
     return responseApi.successResponse(res, response);
     
   } catch (error) {
