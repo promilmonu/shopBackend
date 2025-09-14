@@ -76,8 +76,9 @@ const productSchema = new mongoose.Schema(
       },
     },
     size:[{
-      type: String,
-      trim: true,
+      label:String, 
+      value:String,
+      _id: false
     }],
     specifications: {
       color: [

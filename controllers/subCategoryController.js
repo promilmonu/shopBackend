@@ -164,17 +164,7 @@ exports.getSubCategoriesByCategoryId = async (req, res) => {
     const subCategories = await getSubCategoriesByCategoryIdService(
       req.params.id
     );
-
-    if (!subCategories || subCategories.length === 0) {
-      response.status = 500;
-      response.success = false;
-      response.data = [];
-      response.error = "Subcategories not found for the given categoryId";
-      response.message = "Subcategories not found for the given categoryId";
-      return responseApi.errorResponse(res, response);
-    }
-
-    const result = subCategories;
+   const result = subCategories ? subCategories : [];
     response.status = 200;
     response.success = true;
     response.data = result;

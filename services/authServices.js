@@ -15,6 +15,7 @@ exports.loginService = async (req) => {
   try {
     const { email } = req.body;
     const existingUser = await UserModel.findOne({ email });
+    
 
     return existingUser;
   } catch (error) {

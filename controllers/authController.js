@@ -94,10 +94,10 @@ exports.loginUser = async (req, res) => {
       $set: { refreshToken: updatedTokens }
     });
 
-    const { userName, email, role } = loginUser;
-    const user = { userName, email, role };
+    const { userName, email, role, _id} = loginUser;
+    const user = { userName, email, role, _id };
 
-    const data = { token, refreshToken, user };
+    const data = { token, refreshToken, user, _id };
 
     response.status = 200;
     response.success = true;
