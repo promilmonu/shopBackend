@@ -14,6 +14,7 @@ const subCategoryRoute = require("./routes/subCategoryRoute");
 const sizeRoute = require("./routes/sizeRoute");
 const brandRoute = require("./routes/brandRoute");
 const cartRoute = require("./routes/cartRoute");
+const addressRoute = require("./routes/addressRoute");
 app = express();
 app.use(cors());
 app.use("/uploads", express.static(path.join(__dirname, "/uploads")));
@@ -32,6 +33,7 @@ app.use("/api/subcategory", subCategoryRoute)
 app.use("/api/size", sizeRoute)
 app.use("/api/brand", brandRoute)
 app.use("/api/cart", cartRoute)
+app.use("/api/address", addressRoute)
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
