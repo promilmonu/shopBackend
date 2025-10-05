@@ -16,6 +16,7 @@ const brandRoute = require("./routes/brandRoute");
 const cartRoute = require("./routes/cartRoute");
 const addressRoute = require("./routes/addressRoute");
 const orderRoute = require("./routes/orderRoute");
+const companyRoute = require("./routes/companyRoute");
 app = express();
 app.use(cors());
 app.use("/uploads", express.static(path.join(__dirname, "/uploads")));
@@ -36,6 +37,7 @@ app.use("/api/brand", brandRoute)
 app.use("/api/cart", cartRoute)
 app.use("/api/address", addressRoute)
 app.use("/api/order", orderRoute)
+app.use("/api/company", companyRoute)
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

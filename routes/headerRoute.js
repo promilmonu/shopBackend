@@ -6,7 +6,6 @@ const headerRoute = require("express").Router();
 headerRoute.post(
   "/add-header",
   authenticateToken,
-
   header.createHeaderController
 );
 
