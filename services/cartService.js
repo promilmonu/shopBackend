@@ -58,10 +58,12 @@ exports.cartUpdateService = async (req) => {
 exports.deleteCartService = async (res) => {
   try {
     const deleteCart = await cartModal.findByIdAndDelete(res.params.id);
+
+    const totalDocs=await cartModal.countDocuments()
     if (!deleteCart) {
       throw new Error("cart Data not found");
     }
-    return deleteCart;
+    return {deleteCart, totalDocs};
   } catch (error) {
     throw new Error(error.message);
   }
