@@ -77,11 +77,11 @@ exports.getCart = async (req, res) => {
 
 exports.deleteCart = async (req, res) => {
   try {
-    const {deleteCart, totalDocs} = await deleteCartService(req);
+    const {deleteCart, cartItems} = await deleteCartService(req);
     const result = deleteCart ? deleteCart : null;
     response.status = 200;
     response.success = true;
-    response.data = {result, totalDocs};
+    response.data = {result, cartItems};
     response.message = "Cart successfully deleted";
     response.meta = { timestamp: new Date().toUTCString() };
     return responseApi.successResponse(res, response);
