@@ -5,7 +5,7 @@ exports.generateToken = (existingUser) => {
     email: existingUser.email,
     role: existingUser.role,
   };
-  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "10s" });
+  return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1d" });
 };
 
 
