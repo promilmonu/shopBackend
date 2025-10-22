@@ -233,6 +233,7 @@ exports.updateProduct = async (req, res) => {
 };
 
 exports.searchProduct = async (req, res) => {
+  
   let response = getDefaultApiResponse();
   try {
     const { page, limit, skip } = await paging(req);
