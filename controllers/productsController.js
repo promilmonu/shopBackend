@@ -4,7 +4,8 @@ const {
   deleteProductService,
   getByIdProductService,
   productUpdateService,
-  getProductBySubCategoryService
+  getProductBySubCategoryService,
+  searchProductsService
 } = require("../services/productService");
 const responseApi = require("../helper/responseApi.ts");
 const {paging} = require("../helper/paging.ts");
@@ -221,6 +222,35 @@ exports.updateProduct = async (req, res) => {
     response.data = null;
     response.error = error.message;
     response.message = "Update product failed";
+    response.meta = {
+      timestamp: new Date().toUTCString(),
+      errorData: {
+        stackTrace: error.stack,
+      },
+    };
+    return responseApi.errorResponse(res, response);
+  }
+};
+
+exports.searchProduct = async (req, res) => {
+  let response = getDefaultApiResponse();
+  try {
+    const { page, limit, skip } = await paging(req);
+    const { products, totalCount } = await searchProductsService(req.query, skip, limit);
+    const result = products ? products : [];
+    response.status = 200;
+    response.success = true;
+    response.data = result;
+    response.message = "Search products successful";
+    response.meta = { page, limit, skip, totalCount, timestamp: new Date().toUTCString() };
+    return responseApi.successResponse(res, response);
+  } catch (error) {
+    console.error("Error in search product:", error);
+    response.status = 500;
+    response.success = false;
+    response.data = null;
+    response.error = error.message;
+    response.message = "Search product failed";
     response.meta = {
       timestamp: new Date().toUTCString(),
       errorData: {

@@ -11,6 +11,7 @@ productRoute.post(
 );
 productRoute.post("/add-product", authenticateToken, products.addProduct);
 productRoute.get("/", products.getProduct);
+productRoute.get("/search", products.searchProduct);
 productRoute.put("/:id", authenticateToken, products.updateProduct);
 productRoute.get("/subcategoryID/:id",  products.getProductBySubCategory);
 productRoute.get("/:id", products.getByIdProduct);
